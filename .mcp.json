@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aurora-kb": {
+      "command": "npm",
+      "args": ["run", "-s", "mcp"]
+    }
+  }
+}
