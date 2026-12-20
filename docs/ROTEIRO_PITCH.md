@@ -91,6 +91,5 @@ Lendo em ritmo tranquilo, fecha em cerca de 3min45s.
 - [ ] Histórico limpo (comece em "Nova conversa")
 - [ ] Faça as perguntas da demo uma vez antes. Cada resposta leva de 10 a 15 segundos; na edição, você pode cortar a espera.
 - [ ] Zoom do navegador entre 110% e 125%
-- [ ] Prints salvos em `docs/screenshots/` (01-inicio, 02-resposta, 03-resumo, 04-mcp)
 
 As respostas da IA podem variar um pouco de uma vez para outra. Se a resposta da viagem não trouxer exatamente "380 reais" e "30 dias", leia o que aparecer na tela.

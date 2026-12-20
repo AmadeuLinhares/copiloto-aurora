@@ -2,7 +2,7 @@
 
 **Projeto:** Copiloto Aurora — assistente corporativo com IA generativa
 **Disciplina:** IA Generativa Aplicada ao Desenvolvimento
-**Autor:** _<seu nome>_ · **Data:** dezembro de 2026
+**Autor:** Amadeu Linhares · **Data:** dezembro de 2026
 
 ---
 

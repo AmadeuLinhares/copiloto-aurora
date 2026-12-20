@@ -4,7 +4,7 @@
 > fundamentadas nos documentos internos da empresa, com **citação de fontes**, **agentes especializados**,
 > **histórico de conversas**, **resumos** e **recomendações** — construído com desenvolvimento assistido por IA.
 
-**▶️ Demonstração:** o [vídeo pitch](#) mostra a aplicação funcionando de ponta a ponta. Para rodar localmente, veja [Como executar](#-como-executar-ou-acessar).
+**▶️ Demonstração:** o vídeo pitch (`video-pitch-copiloto-aurora.mp4`, entregue junto com este repositório) mostra a aplicação funcionando de ponta a ponta. Para rodar localmente, veja [Como executar](#-como-executar-ou-acessar).
 
 **🎥 Vídeo pitch:** `<link do vídeo>` · **📄 Parte teórica:** [docs/PARTE_TEORICA.md](docs/PARTE_TEORICA.md) · **🧪 Evidências de IA:** [docs/EVIDENCIAS_IA.md](docs/EVIDENCIAS_IA.md)
 
@@ -82,9 +82,9 @@ Detalhes, prompts usados e linha do tempo: [docs/EVIDENCIAS_IA.md](docs/EVIDENCI
 |---|---|
 | ![Tela inicial](docs/screenshots/01-inicio.png) | ![Resposta](docs/screenshots/02-resposta.png) |
 
-| Documento + resumo com IA | Servidor MCP no Claude Code |
-|---|---|
-| ![Resumo](docs/screenshots/03-resumo.png) | ![MCP](docs/screenshots/04-mcp.png) |
+| Fonte aberta no painel de documentos |
+|---|
+| ![Documento](docs/screenshots/03-documento.png) |
 
 ---
 

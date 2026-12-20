@@ -1,7 +1,7 @@
 # Evidências do uso de IA no desenvolvimento
 
-Registro de como a IA participou da construção do Copiloto Aurora. Complete com prints da sessão do
-Claude Code (pasta `docs/screenshots/`) para a entrega.
+Registro de como a IA participou da construção do Copiloto Aurora. Os prints da aplicação estão em
+`docs/screenshots/`.
 
 ## Ferramenta principal
 **Claude Code** (CLI) com o modelo **Claude Opus 5.5**, operando como agente de programação no terminal:
