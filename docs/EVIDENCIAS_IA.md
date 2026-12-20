@@ -1,29 +1,31 @@
 # Evidências do uso de IA no desenvolvimento
 
-Registro de como a IA participou da construção do Copiloto Aurora. Os prints da aplicação estão em
-`docs/screenshots/`.
+Registro de como eu usei a IA na construção do Copiloto Aurora: o que foi decisão minha e o que foi
+execução da IA. Os prints da aplicação estão em `docs/screenshots/`.
 
 ## Ferramenta principal
 **Claude Code** (CLI) com o modelo **Claude Opus 5.5**, operando como agente de programação no terminal:
-lê arquivos, executa comandos, escreve código e itera sobre erros, com aprovação e revisão do desenvolvedor.
+lê arquivos, executa comandos, escreve código e itera sobre erros, sempre a partir das minhas decisões e com a minha aprovação e revisão.
 
 ## Linha do tempo da sessão
 
-| # | Etapa | O que a IA fez | Evidência |
-|---|---|---|---|
-| 1 | Requisitos | Leu o enunciado e fez 3 perguntas de decisão (LLM, stack/deploy, base de conhecimento), cada uma com opção recomendada | print das perguntas |
-| 2 | Pesquisa | Carregou a skill `claude-api` (modelos atuais, tool runner, saídas estruturadas) e leu a documentação embarcada do Next.js 16 (route handlers, `maxDuration`, depreciação do edge runtime) | log da sessão |
-| 3 | Scaffold | `create-next-app` + dependências (`@anthropic-ai/sdk`, `@modelcontextprotocol/sdk`, `zod`, `react-markdown`) | `package.json` |
-| 4 | Paralelismo | Disparou um **subagente** para escrever os 13 documentos da empresa fictícia com especificação detalhada, enquanto escrevia o código | `knowledge/` |
-| 5 | Busca | Implementou o indexador (`scripts/build-kb.mjs`) e o BM25 com normalização para português (`src/lib/kb.ts`) | código |
-| 6 | Agentes | Roteador com saída estruturada, 5 especialistas, 3 ferramentas, sugestões (`src/lib/agents.ts`) | código |
-| 7 | API | Orquestração com streaming NDJSON, fontes, tratamento de erros tipado (`src/app/api/chat/route.ts`) | código |
-| 8 | Interface | Chat, histórico, painel de documentos, resumo com IA, citações clicáveis (`src/components/`) | prints da app |
-| 9 | MCP | Servidor MCP com 3 ferramentas e 13 recursos; testado com handshake JSON-RPC real | saída do teste |
-| 10 | Depuração | Corrigiu erros de lint (React hooks), top-level await no MCP e um problema de encoding Unicode em regex | log da sessão |
-| 11 | Avaliação | Criou 34 perguntas de teste e métricas: **hit@1 91,2%, hit@3 100%, MRR 0,951** | `npm run eval` |
-| 12 | Bibliotecas | A pedido do desenvolvedor, adicionou React Query (cache e mutações), React Hook Form e esquemas Zod compartilhados entre front-end e API | `src/lib/schemas.ts`, `src/components/api.ts` |
-| 13 | Docs | README, parte teórica, este arquivo e o roteiro do pitch | `docs/` |
+Cada etapa mostra a minha decisão ou pedido e o que a IA executou a partir dele.
+
+| # | Etapa | Minha decisão / pedido | Execução da IA | Evidência |
+|---|---|---|---|---|
+| 1 | Requisitos | Trouxe o enunciado e escolhi: Claude como modelo, Next.js como stack, empresa fictícia como base | Levantou as decisões em aberto e apresentou opções com recomendação | print das perguntas |
+| 2 | Pesquisa | Exigi código alinhado às versões atuais | Consultou a documentação do Next.js 16 e a referência atual da API do Claude | log da sessão |
+| 3 | Scaffold | Aprovei a estrutura do projeto | `create-next-app` + dependências (`@anthropic-ai/sdk`, `@modelcontextprotocol/sdk`, `zod`, `react-markdown`) | `package.json` |
+| 4 | Base de conhecimento | Defini o perfil da empresa e revisei os documentos | Um **subagente** escreveu os 13 documentos em paralelo ao código | `knowledge/` |
+| 5 | Busca | Aprovei a busca BM25 local (sem banco vetorial) | Indexador (`scripts/build-kb.mjs`) e BM25 com normalização para português (`src/lib/kb.ts`) | código |
+| 6 | Agentes | Validei a arquitetura roteador + especialistas | Roteador com saída estruturada, 5 especialistas, 3 ferramentas, sugestões (`src/lib/agents.ts`) | código |
+| 7 | API e interface | Revisei o comportamento e a experiência de uso | Streaming, fontes, histórico, painel de documentos, resumo com IA | prints da app |
+| 8 | MCP | Quis o diferencial de MCP no projeto | Servidor MCP com 3 ferramentas e 13 recursos, testado com handshake JSON-RPC real | saída do teste |
+| 9 | Testes reais | Gerei a chave da API (com expiração) e acompanhei os testes | Rodou as perguntas da demo; a contradição de prazos na base foi corrigida | log da sessão |
+| 10 | Avaliação | Pedi uma medida objetiva da busca | 34 perguntas de teste: **hit@1 91,2%, hit@3 100%, MRR 0,951** | `npm run eval` |
+| 11 | Bibliotecas | Exigi React Query, React Hook Form e Zod no front-end | Refatorou os componentes; esquemas Zod compartilhados entre front-end e API | `src/lib/schemas.ts`, `src/components/api.ts` |
+| 12 | Entrega | Decidi entregar pelo GitHub (repositório público), gravei o vídeo | Criou o repositório, ajustou o vídeo para caber em 4 minutos e montou o pacote | GitHub, `entrega/` |
+| 13 | Documentação | Revisei os textos e pedi a reescrita onde o meu papel estava subestimado | Rascunhos do README, parte teórica, este arquivo e roteiro | `docs/` |
 
 ## Exemplos de prompts / instruções usados
 
@@ -53,6 +55,10 @@ lê arquivos, executa comandos, escreve código e itera sobre erros, com aprova�
 - `AGENTS.md` (gerado pelo Next.js 16): alerta a IA de que a versão do framework mudou e aponta a documentação local.
 - `.mcp.json`: dá à IA de desenvolvimento acesso à base de conhecimento via MCP.
 
-## O que foi decisão humana
-- Escolha do provedor (Claude), da stack (Next.js + Vercel) e do tipo de base (empresa fictícia).
-- Revisão do conteúdo gerado, dos textos e do resultado final; publicação e gravação do vídeo.
+## O que foi decisão minha
+- Definição do produto: um copiloto que responde só com base nos documentos e sempre cita a fonte.
+- Escolha do modelo (Claude), da stack (Next.js) e do tipo de base (empresa fictícia).
+- Exigência de React Query, React Hook Form e Zod no front-end.
+- Controle de custo e segurança: geração da chave com expiração, limite de gastos, testes sem custo sempre que possível.
+- Validação da aplicação, revisão de todo o conteúdo gerado e pedidos de correção.
+- Forma de entrega (repositório público no GitHub), gravação do vídeo pitch e revisão final dos documentos.

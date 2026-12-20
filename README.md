@@ -66,7 +66,7 @@ Isso escala para centenas de documentos sem estourar a janela de contexto.
 
 | Ferramenta | Uso no projeto |
 |---|---|
-| **Claude Code** (CLI, Claude Opus 5.5) | Par de programação principal: arquitetura, scaffold, código de back-end e front-end, depuração de lint/build, testes do MCP |
+| **Claude Code** (CLI, Claude Opus 5.5) | Par de programação: executou as decisões de produto e arquitetura que eu tomei (código, testes, depuração), com a minha revisão em cada etapa |
 | **Subagentes do Claude Code** | Um subagente gerou em paralelo os 13 documentos da base fictícia enquanto o agente principal escrevia o código |
 | **Skills do Claude Code** (`claude-api`) | Referência atualizada da API (modelos, tool runner, saídas estruturadas), evitando código baseado em APIs desatualizadas |
 | **CLAUDE.md / AGENTS.md** | Gerenciamento de contexto: decisões e convenções do projeto carregadas automaticamente em toda sessão |
